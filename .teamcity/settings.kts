@@ -14,6 +14,7 @@ project {
     }
 
     subProject {
+        id("ProjectC")
         name = "Project C"
 
         generatedLeafBuilds.forEach { buildType(it) }
