@@ -3,8 +3,26 @@ package com.ci.teamcity.demant.projectb
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
 import jetbrains.buildServer.configs.kotlin.triggers.vcs
+import jetbrains.buildServer.configs.kotlin.BuildTypeSettings
 
-object buildA : BuildType({
+val buildB = BuildType {
+    id("Build_B")
+    name = "Build B"
+
+    vcs {
+        root(DslContext.settingsRoot)
+    }
+
+    steps {
+        script {
+            name = "Show revision"
+            scriptContent = """echo "B revision: %build.vcs.number%""""
+        }
+    }
+}
+
+val buildA = BuildType {
+    id("Build_A")
     name = "Build A"
 
     type = BuildTypeSettings.Type.COMPOSITE
@@ -15,40 +33,14 @@ object buildA : BuildType({
 
     triggers {
         vcs {
-            enabled = true
+            branchFilter = ""
             enableQueueOptimization = false
         }
     }
 
     dependencies {
         snapshot(buildB) {
-            onDependencyCancel = FailureAction.ADD_PROBLEM
+            reuseBuilds = ReuseBuilds.NO
         }
     }
-
-    steps {
-        script {
-            name = "Print Git SHA"
-            scriptContent = """
-                echo "Build VCS number: %build.vcs.number%"
-            """.trimIndent()
-        }
-    }
-})
-
-object buildB : BuildType({
-    name = "Build B"
-
-    vcs {
-        root(DslContext.settingsRoot)
-    }
-
-    steps {
-        script {
-            name = "Print Git SHA"
-            scriptContent = """
-                echo "Build VCS number: %build.vcs.number%"
-            """.trimIndent()
-        }
-    }
-})
+}
