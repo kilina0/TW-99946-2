@@ -1,5 +1,5 @@
 // Eric: This file simulates our topic level project
-package com.ci.teamcity.demant
+package _Self
 
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
