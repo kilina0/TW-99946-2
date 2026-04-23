@@ -16,7 +16,9 @@ val buildB = BuildType {
     steps {
         script {
             name = "Show revision"
-            scriptContent = """echo "B revision: %build.vcs.number%""""
+            scriptContent = """
+                echo "B revision: %build.vcs.number%"
+            """.trimIndent()
         }
     }
 }
