@@ -4,9 +4,8 @@ import com.ci.teamcity.demant.projectb.*
 version = "2025.11"
 
 project {
-    name = "Project A (Top Level)"
-
     subProject {
+        id("GitReviewVerification")
         name = "Git Review Verification"
 
         buildType(buildA)
