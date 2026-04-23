@@ -4,6 +4,9 @@ import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
 import jetbrains.buildServer.configs.kotlin.triggers.vcs
 import jetbrains.buildServer.configs.kotlin.BuildTypeSettings
+import jetbrains.buildServer.configs.kotlin.FailureAction
+
+import com.ci.teamcity.demant.projectc.compositeC
 
 val buildB = BuildType {
     id("Build_B")
@@ -43,6 +46,9 @@ val buildA = BuildType {
     dependencies {
         snapshot(buildB) {
             reuseBuilds = ReuseBuilds.NO
+        }
+        snapshot(compositeC) {
+            onDependencyCancel = FailureAction.ADD_PROBLEM
         }
     }
 }
