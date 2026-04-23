@@ -1,5 +1,3 @@
-package com.ci.teamcity.demant
-
 import jetbrains.buildServer.configs.kotlin.*
 import com.ci.teamcity.demant.projectb.*
 
